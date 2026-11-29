@@ -25,22 +25,12 @@
 
 <div class="chg-legend">2026-11-29 新增</div>
 
-### 現在的房間
-
-畫風校準的基準。新素材的色彩分布、描邊粗細、像素密度都以這張為準。
-
-![現在的房間](./refs/room-current.png)
-
-### 整體場景與房間構圖
+### 整體場景
 
 <div class="ref-grid">
   <figure>
     <img src="./refs/master-scene.png" alt="整體場景">
     <figcaption>整體場景：家具層次與空間安排</figcaption>
-  </figure>
-  <figure>
-    <img src="./refs/room-composition.png" alt="房間構圖">
-    <figcaption>房間構圖：大型家具配置、牆深與視線層次</figcaption>
   </figure>
 </div>
 
@@ -65,16 +55,27 @@
   </figure>
 </div>
 
-### 光影與最初的氣氛
+### 道具與圖磚
+
+<div class="ref-grid">
+  <figure>
+    <img src="./refs/item-sheet.webp" alt="道具風格表">
+    <figcaption>道具：通訊、財務、醫療、飲食、隨身物品、文件、古董、禮物等分類的背包圖示</figcaption>
+  </figure>
+  <figure>
+    <img src="./refs/tileset-sheet.webp" alt="圖磚風格表">
+    <figcaption>圖磚：地板、地毯、牆面、踢腳線、牆角、門窗、柱子與裝飾元件</figcaption>
+  </figure>
+</div>
+
+### 光影
+
+第一階段先不考慮。
 
 <div class="ref-grid">
   <figure>
     <img src="./refs/lighting.png" alt="光影">
     <figcaption>光影：中性、日光、黃昏、夜晚。光影由遊戲程式處理，單件素材維持中性光</figcaption>
-  </figure>
-  <figure>
-    <img src="./refs/early-mood.png" alt="最初的氣氛">
-    <figcaption>最初的氣氛方向：只參考溫暖復古的感覺</figcaption>
   </figure>
 </div>
 
@@ -82,7 +83,7 @@
 
 <div class="chg-legend">2026-11-29 新增</div>
 
-核心十色。可以擴充，但大片色彩要對照上方「現在的房間」。
+核心十色。可以擴充，但大片色彩要對照上方的參考圖。
 
 | 色塊 | 名稱 | 色碼 | 用途 |
 | --- | --- | --- | --- |
@@ -113,9 +114,8 @@
 
 ## 角色 sprite
 
-- <span class="chg">**比例**：2 到 2.5 頭身，站立的成人高 150 px（含鞋、不含陰影）</span>
+- <span class="chg">**比例**：2 到 2.5 頭身，站立的成人高 150 px（含鞋、不含陰影）。尺寸為暫定，之後需依照技術規格調整</span>
 - <del class="rm">大約 1.5 格高的 Q 版比例，配合家具比例</del>
-- <span class="chg">**服裝**：現代西裝、襯衫、休閒服、職業服；年齡、胖瘦和輪廓要看得出差別</span>
 - <span class="chg">**動畫**：上下左右四個方向，走路每方向 4 幀；站著時有輕微的呼吸起伏</span>
 - <span class="chg">四個方向要看得出是同一個人，不對稱的配件不能直接左右翻轉</span>
 - 招牌輪廓在小 sprite 上也要看得出來
@@ -145,21 +145,16 @@
 
 <div class="chg-legend">2026-11-29 新增</div>
 
-一份給 AI 用的美術規範，讓 Claude 照這份文件的畫風生成、修改和檢查場景、家具、角色、道具與地板牆面。裡面包含完整的畫風規則、上方所有參考圖、色票，以及家具與角色的候選素材。
+一份給 AI 用的美術規範，讓 AI 照這份文件的畫風生成、修改和檢查場景、家具、角色、道具與地板牆面。裡面包含完整的畫風規則、參考圖、色票，以及家具與角色的候選素材。
 
 ::: danger 測試中
-這份 Skill 還在測試，產出效果不穩定。生圖時請一併附上參考圖（例如上方「現在的房間」和同類的家具或材質圖），結果會比較接近現在的畫風。
+這份 Skill 還在測試，產出效果不穩定。生圖時請一併附上參考圖（例如上方的整體場景和同類的家具、材質或道具圖），結果會比較接近現在的畫風。
 :::
 
 **下載**：[game-art-style-v1.0.23.zip](https://github.com/wl01256060/grandpa-not-dead/releases/download/game-art-style-v1.0.23/game-art-style-v1.0.23.zip)（約 77 MB）
 
-**安裝**：
-
-1. 下載後解壓縮，得到 `game-art-style` 資料夾
-2. 整個資料夾放到 Skill 目錄，例如 `~/.claude/skills/game-art-style/`。資料夾裡的檔案會互相引用，不要拆開或改名
-3. 在 Claude 裡說要做什麼美術，例如「依美術 Skill 畫一張病房用的單人沙發」，並附上參考圖
-
 **使用提醒**：
 
+- Skill 裡圖片和文字標示的尺寸都是暫定，之後需依照技術規格調整
 - AI 生成的圖不保證尺寸精準，生成後要實際量過
 - 生成的素材都只是候選，要經過團隊確認，才能當作正式素材
